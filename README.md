@@ -4,7 +4,7 @@ Bu proje, Nesne Yönelimli Programlama dersi kapsamında geliştirilmiş; dinami
 
 Proje, Java'nın Service Provider Interface (SPI) mekanizmasını (java.util.ServiceLoader) kullanarak, ana uygulamayı değiştirmeden sisteme yeni özelliklerin (pluginlerin) eklenebilmesini sağlar.
 
-🚀 Özellikler
+Özellikler
 
 Bu sistem, metin işleme üzerine kurulu modüler bir yapı sunar. Ana uygulama (App), hangi pluginlerin yüklü olduğunu başlangıçta bilmez; çalışma zamanında (runtime) keşfeder.
 
@@ -22,7 +22,7 @@ Text Reverser: Girilen metni tersten yazar.
 
 Extra Space Remover: Metin içindeki gereksiz boşlukları temizler ve düzeltir.
 
-🛠️ Mimari ve Tasarım Desenleri
+ Mimari ve Tasarım Desenleri
 
 Proje Gevşek Bağlılık (Loose Coupling) prensibine göre tasarlanmıştır.
 
@@ -34,57 +34,4 @@ java.util.ServiceLoader: Eklentilerin dinamik olarak bulunmasını ve yüklenmes
 
 META-INF/services: Java'nın eklentileri tanıması için gerekli konfigürasyon dosyası.
 
-📂 Proje Yapısı
 
-src/main/java
-├── com.odev
-│   ├── App.java                  # Ana Yönetici (Main Class)
-│   ├── api
-│   │   └── ITextProcessor.java   # Arayüz (Interface)
-│   └── plugins                   # Eklenti Sınıfları
-│       ├── UpperCasePlugin.java
-│       ├── CaesarCipherPlugin.java
-│       ├── Sha256Plugin.java
-│       ├── ReversePlugin.java
-│       └── SpaceCleanerPlugin.java
-│
-src/main/resources
-└── META-INF
-    └── services
-        └── com.odev.api.ITextProcessor  # Plugin Tanımlama Dosyası
-
-
-💻 Nasıl Çalıştırılır?
-
-Bu bir Maven projesidir. Favori IDE'nizde (Eclipse, IntelliJ IDEA) veya terminal üzerinden çalıştırabilirsiniz.
-
-Projeyi klonlayın veya indirin.
-
-IDE'nizde File -> Open Project diyerek klasörü seçin.
-
-src/main/java/com/odev/App.java dosyasına sağ tıklayıp Run diyerek başlatın.
-
-Konsol ekranında işlem yapmak istediğiniz metni girin.
-
-Açılan menüden uygulamak istediğiniz eklentiyi seçin.
-
-🔍 Örnek Kullanım
-
-=========================================
-      JAVA PLUGIN MANAGER SYSTEM
-=========================================
-Enter the text you want to process: Merhaba Dunya
-
---- Available Plugins ---
-1. Upper Case Converter
-2. Caesar Cipher Encryption
-3. SHA-256 Security Hash
-4. Text Reverser
-5. Extra Space Remover
-
-Choose a plugin (1-5): 2
-
-Running: Caesar Cipher Encryption (Shift+3)...
------------------------------------------
-RESULT: Phrkded Gxqbd
------------------------------------------
