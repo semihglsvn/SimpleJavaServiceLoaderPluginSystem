@@ -1,0 +1,5 @@
+com.odev.plugins.UpperCasePlugin
+com.odev.plugins.CaesarCipherPlugin
+com.odev.plugins.Sha256Plugin
+com.odev.plugins.ReversePlugin
+com.odev.plugins.SpaceCleanerPlugin
